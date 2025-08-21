@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Product</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+    crossorigin="anonymous"
+  />
+  <style>
+    body {
+      background: #3b4a6b;
+      color: white;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    label { margin-top: 10px; display: block; }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    .btn-custom {
+      margin-top: 15px;
+      background: #5a4af4;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2 class="text-center">Update Product</h2>
+
+  <form id="updateForm">
+    <label>Product Name:</label>
+    <input type="text" id="proName">
+
+    <label>Product Price:</label>
+    <input type="number" id="proPrice">
+
+    <label>Product Category:</label>
+    <input type="text" id="proCategory">
+
+    <label>Product Description:</label>
+    <textarea id="proDesc"></textarea>
+
+    <button type="submit" class="btn-custom">Save Changes</button>
+  </form>
+
+  <script>
+    var proContainer = JSON.parse(localStorage.getItem("AllProducts")) || [];
+    var updateIndex = localStorage.getItem("updateIndex");
+
+    var proName = document.getElementById("proName");
+    var proPrice = document.getElementById("proPrice");
+    var proCategory = document.getElementById("proCategory");
+    var proDesc = document.getElementById("proDesc");
+
+
+    if (updateIndex !== null && proContainer[updateIndex]) {
+      proName.value = proContainer[updateIndex].name;
+      proPrice.value = proContainer[updateIndex].price;
+      proCategory.value = proContainer[updateIndex].category;
+      proDesc.value = proContainer[updateIndex].desc;
+    }
+
+    
+    document.getElementById("updateForm").onsubmit = function(e) {
+      e.preventDefault();
+      proContainer[updateIndex].name = proName.value;
+      proContainer[updateIndex].price = proPrice.value;
+      proContainer[updateIndex].category = proCategory.value;
+      proContainer[updateIndex].desc = proDesc.value;
+
+      localStorage.setItem("AllProducts", JSON.stringify(proContainer));
+      localStorage.removeItem("updateIndex");
+      window.location.href = "index.html"; 
+    };
+  </script>
+</body>
+</html>
